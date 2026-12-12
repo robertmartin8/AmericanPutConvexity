@@ -1,5 +1,13 @@
 # Log-convexity of the exercise boundary of an American put option
 
+> **12 December 2026 · [Hypertranscendence of the American put exercise boundary](docs/hypertranscendence.md)**
+>
+> For any positive interest rate and nonnegative dividend yield, neither the
+> exercise boundary nor its logarithm satisfies an algebraic differential
+> equation over the rational functions of remaining time.
+> [Lean theorem](AmericanPutConvexity/Hypertranscendence.lean#L114) ·
+> [Proof outline and verification instructions](docs/hypertranscendence.md#proof-outline)
+
 Lean 4 formalization of a straight-line comparison proof that the logarithmic
 exercise boundary is convex when the dividend yield does not exceed the
 positive risk-free interest rate.
