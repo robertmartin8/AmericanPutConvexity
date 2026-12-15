@@ -11,7 +11,7 @@ open MeasureTheory Set Filter
 open scoped Topology
 noncomputable section
 
-private theorem abs_shape_int : Integrable (fun y : ℝ => shape |y|) := by
+theorem abs_shape_int : Integrable (fun y : ℝ => shape |y|) := by
   rw [← integrableOn_univ, ← Iio_union_Ici (a := (0:ℝ))]
   apply IntegrableOn.union
   · have hi : IntegrableOn shape (Ioi (-0)) := by simpa using shape_int.1
@@ -21,7 +21,7 @@ private theorem abs_shape_int : Integrable (fun y : ℝ => shape |y|) := by
     apply shape_int.1.congr_fun _ measurableSet_Ioi
     exact fun x hx => by rw [abs_of_pos (mem_Ioi.mp hx)]
 
-private theorem abs_shape_decay (A ε : ℝ) (he : 0 < ε) :
+theorem abs_shape_decay (A ε : ℝ) (he : 0 < ε) :
     ∃ R : ℝ, ∀ y : ℝ, R ≤ |y| → A * shape |y| ≤ ε := by
   have ht := tendsto_atTop_add_const_left atTop (1:ℝ) tendsto_id
   have hs : Tendsto shape atTop (𝓝 0) :=
@@ -131,12 +131,13 @@ private theorem horizontal_deriv (hm : D.Model Q) (ht : 0 < T)
 
 /-- Horizontal integration of a bounded holomorphic extension of normalized velocity
 recovers the real wall and gives a holomorphic tail with integrable vertical traces. -/
-theorem Data.half_plane {D : Data} {Q : ℂ → ℂ} (hm : D.Model Q) {T M : ℝ}
+theorem Data.half_plane_shape {D : Data} {Q : ℂ → ℂ} (hm : D.Model Q) {T M : ℝ}
     (ht : 0 < T) (hM : 0 < M) {U : ℂ → ℂ}
     (hu : Smooth {w : ℂ | 0 < w.re} U) (hb : Bounded {w : ℂ | 0 < w.re} M U)
     (he : ∀ t : ℝ, 0 < t → U t = D.actual T t) :
-    ∃ G g, HalfPlaneBound G g T D.ρ ∧ ∀ t : ℝ, T < t → G t = (D.F t : ℂ) := by
-  refine ⟨fun z => ∫ u in Ioi 0, horizontal D.ρ T U z u, fun y => M/D.ρ * shape |y|,
+    ∃ G, HalfPlaneBound G (fun y => M/D.ρ * shape |y|) T D.ρ ∧
+      ∀ t : ℝ, T < t → G t = (D.F t : ℂ) := by
+  refine ⟨fun z => ∫ u in Ioi 0, horizontal D.ρ T U z u,
     ⟨fun _ hz => horizontal_hol D.ρpos ht hM hu hb hz, abs_shape_int.const_mul _,
       abs_shape_decay _, fun _ hx => horizontal_line D.ρpos hM hb hx⟩, ?_⟩
   intro t hx
@@ -155,6 +156,14 @@ theorem Data.half_plane {D : Data} {Q : ℂ → ℂ} (hm : D.Model Q) {T M : ℝ
     simpa using (Complex.continuous_ofReal.continuousAt.tendsto.comp h).neg
   exact (integral_Ioi_of_hasDerivAt_of_tendsto hc.continuousWithinAt
     (fun _ h => horizontal_deriv hm ht he hx h) hi hf).trans (by simp)
+
+theorem Data.half_plane {D : Data} {Q : ℂ → ℂ} (hm : D.Model Q) {T M : ℝ}
+    (ht : 0 < T) (hM : 0 < M) {U : ℂ → ℂ}
+    (hu : Smooth {w : ℂ | 0 < w.re} U) (hb : Bounded {w : ℂ | 0 < w.re} M U)
+    (he : ∀ t : ℝ, 0 < t → U t = D.actual T t) :
+    ∃ G g, HalfPlaneBound G g T D.ρ ∧ ∀ t : ℝ, T < t → G t = (D.F t : ℂ) := by
+  obtain ⟨G,hg,hF⟩ := Data.half_plane_shape hm ht hM hu hb he
+  exact ⟨G,_,hg,hF⟩
 
 end
 end AmericanPutConvexity.Hyper.Wall

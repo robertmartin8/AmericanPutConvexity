@@ -27,7 +27,7 @@ theorem spectrum_bound (hm : D.Model Q) :
   obtain ⟨G,g,hg,hF⟩ := half_plane hm ht' hM hu hb (fun t h => ht t h)
   exact ⟨T,G,g,ht',hg,hF⟩
 
-private theorem segment_eq (hm : D.Model Q) (ht : 0 < T)
+theorem segment_eq (hm : D.Model Q) (ht : 0 < T)
     (he : ∀ u : ℝ, (u:ℂ) ∈ zone D.ρ T δ → U u = D.actual T u)
     (hw : (t:ℂ) ∈ zone D.ρ T δ) :
     travel D.ρ T U t = ((D.F T - D.F (T+t) : ℝ) : ℂ) := by

@@ -1,5 +1,15 @@
 # Log-convexity of the exercise boundary of an American put option
 
+> **14 December 2026 · [No differentially algebraic formula for the American put price](docs/price-hypertranscendence.md)**
+>
+> At every fixed spot that admits continuation, the American put price is
+> hypertranscendental in remaining time throughout continuation. No formula
+> that is differentially algebraic in spot can price the put on any open
+> part of the continuation region, even with arbitrary time-dependent constants.
+> [Maturity theorem](AmericanPutConvexity/PriceHypertranscendence.lean#L72) ·
+> [Closed-form obstruction](AmericanPutConvexity/PriceHypertranscendence.lean#L55) ·
+> [Proof and verification guide](docs/price-hypertranscendence.md)
+
 > **12 December 2026 · [Hypertranscendence of the American put exercise boundary](docs/hypertranscendence.md)**
 >
 > For any positive interest rate and nonnegative dividend yield, neither the
